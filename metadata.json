@@ -1,0 +1,6 @@
+{
+  "name": "SkillNova",
+  "description": "AI-Powered Tech Study Roadmaps & Structured Learning Platform for Students with curated educational videos, interactive resources, and streak consistency tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

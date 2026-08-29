@@ -1,0 +1,31 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Check if user matches document owner
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // User profile document
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+      
+      // User enrolled roadmaps / courses subcollection
+      match /roadmaps/{roadmapId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Course progress subcollection
+      match /progress/{progressId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+  }
+}
